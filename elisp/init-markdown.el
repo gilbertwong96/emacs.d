@@ -19,6 +19,9 @@
   :mode ("README\\.md\\'" . gfm-mode)
   :ensure-system-package marksman
   :config
+  ;; markdown-mode only probes `<lang>-ts-mode' / `<lang>-mode', so the
+  ;; "ts" fence resolves to nothing and the block falls back to metadata faces.
+  (add-to-list 'markdown-code-lang-modes '("ts" . typescript-ts-mode))
   (local-leader-def
     :keymaps 'markdown-mode-map
     "m"  '(:ignore t :which-key "mermaid")
